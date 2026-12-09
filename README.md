@@ -18,7 +18,7 @@ validation code, and the results.
 | 1. Flow persistence | Does foreign flow continue? Does it predict returns? | Yes, it persists: lag-1 autocorrelation is +0.088 and 21% of it remains at lag 20, the shape of large orders worked over days. Returns barely move: 1-day IC +0.0039 (t +3.90), reversing by 20 days (t −4.37). Breakeven one-way cost is **2.4 bp** against 20 bp of sales tax, so the effect is **not tradable** (§5). |
 | 2. Positioning before earnings | Does institutional buying ahead of an earnings filing predict the reaction? | On provisional filings, institutional crowding in the 20 days before predicts **lower** 60-day size-adjusted returns: **−42.9 bp per SD, t −2.51**, over 17,841 events and 61 reporting seasons ([`results/published.json`](results/published.json), [event page](https://japark22.github.io/kr-foreign-flow/event.html)). An earlier −117.7 bp figure was retracted and the weighting choice behind it is documented. |
 | 3–4. Robustness and recovered sample | Does it survive threats, multiplicity and a cleaner sample? | Frozen specification: **−30.3 bp per SD (two-way t −2.98)**, rank IC −0.0152 (t −3.10), over 53,176 events and 49 seasons. It holds across five estimator variants (t 2.82–3.10), each outside its placebo band, and is weaker in the second half (−17.1 bp, t −1.55) ([`handoff/KR_CROWDING_SPEC.md`](handoff/KR_CROWDING_SPEC.md)). |
-| 5. Flow factor | Splitting flow into a market-wide allocation wave and a stock-specific decision | In progress ([`research/5_flow_factor`](research/5_flow_factor)). |
+| 5. Flow factor | Does splitting crowding into a market-wide allocation wave and a stock-specific decision sharpen it? | **No.** The split is exact (worst identity error 1.7e-14 over 8,445,869 stock-days), and three predictions were declared before estimating. The stock-specific leg was predicted to beat the whole and is weaker: −19.6 bp per SD (two-way t −2.21) against −30.3 (t −2.98). The market-wide leg was predicted to carry nothing and does not vanish: −25.7 bp (t −1.97). The third, that crowding bites harder when accumulation trends, gave −25.9 bp per SD with a wild-bootstrap p of 0.0195. That misses the Bonferroni bar of 0.0167 for three tests, and it then fails the robustness gate: nothing in the first half (−5.8 bp, t −0.30) and t −1.84 on the rank outcome. The frozen feature stays as it is ([`results/flow_factor_test.json`](results/flow_factor_test.json), [`results/vr_gate.json`](results/vr_gate.json)). |
 
 **How it was kept honest**
 
@@ -394,7 +394,7 @@ research/
   2_earnings_positioning/ 16-40 event study, baseline regressions, multiplicity, threats
   3_robustness/           43-52 book value, extended sample, regimes, event path, tails
   4_recovered_sample/     55-79 recovered sample, participation, short-sale bans, final lock
-  5_flow_factor/          81-83 allocation wave vs stock decision (in progress)
+  5_flow_factor/          81-83 allocation wave vs stock decision (tested, not adopted)
 publish/                  13 research page, 14 monitor, 41-42 event page, 53 notebook,
                           54 handoff files, 80 pre-release audit
 tools/                    scratch diagnostics
